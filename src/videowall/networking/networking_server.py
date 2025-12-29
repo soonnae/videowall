@@ -1,6 +1,7 @@
 import json
 import logging
 import socket
+import os
 
 from .message_definition import ServerPlayBroadcastMessage, ClientBroadcastMessage, ServerBroadcastMessage
 from .networking_exceptions import NetworkingException
@@ -17,7 +18,11 @@ class NetworkingServer(object):
 
         self._client_broadcast_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)  # UDP
         self._client_broadcast_socket.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
-        self._client_broadcast_socket.bind(("", client_broadcast_port))  # Bind to all
+
+        # Use an environment variable to specify the bind address
+        bind_address = os.getenv('SERVER_BIND_ADDRESS', '127.0.0.1')
+        self._client_broadcast_socket.bind((bind_address, client_broadcast_port))
+
         self._client_broadcast_socket.settimeout(1e-4)
 
         self._server_play_broadcast_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
