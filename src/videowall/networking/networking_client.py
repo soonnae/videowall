@@ -18,11 +18,11 @@ class NetworkingClient(object):
 
         self._server_broadcast_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)  # UDP
         self._server_broadcast_socket.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
-        self._server_broadcast_socket.bind(("", server_broadcast_port))  # Bind to all
+        self._server_broadcast_socket.bind((ip, server_broadcast_port))  # Bind to specific IP
         self._server_broadcast_socket.settimeout(5.0)
         self._server_play_broadcast_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)  # UDP
         self._server_play_broadcast_socket.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
-        self._server_play_broadcast_socket.bind(("", server_play_broadcast_port))  # Bind to all
+        self._server_play_broadcast_socket.bind((ip, server_play_broadcast_port))  # Bind to specific IP
         self._server_play_broadcast_socket.settimeout(5.0)
         self._buffer_size = buffer_size
 
